@@ -62,6 +62,7 @@ namespace SqlLinq.TimeSeries.UnitTests
         [DataRow("SELECT count(*) AS N FROM shipslog SINCE 1 UNTIL 3 TIMESERIES 1 second COMPARE WITH 1 second ago")]
         [DataRow("SELECT Id FROM shipslog WHERE Note LIKE 'K%' OR Note IS NULL")]
         [DataRow("select COUNT(*) as n from [ships log] where drivestage in (2, 3) facet quantum since 1 limit 1")]
+        [DataRow("SELECT sum(CAST(DriveStage AS BIGINT)) AS S, max(CAST(DriveSpin AS VARCHAR)) FROM shipslog WHERE CAST(DriveSpin AS FLOAT) > 1000 FACET CAST(DriveSpin / 3000.0 AS INT) AS Q")]
         public void RowsAreTheSame(string nrql)
         {
             // Act

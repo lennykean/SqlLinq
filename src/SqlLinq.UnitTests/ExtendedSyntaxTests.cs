@@ -1600,5 +1600,167 @@ namespace SqlLinq.UnitTests
             // Assert
             Assert.AreEqual(expected, string.Join(", ", result));
         }
+
+        [TestMethod]
+        [DataRow("SELECT CAST(Rank AS BIGINT) AS V FROM this WHERE Rank = 5", "5/System.Int64")]
+        [DataRow("SELECT CAST(Rank AS INTEGER) AS V FROM this WHERE Rank = 5", "5/System.Int32")]
+        [DataRow("SELECT cast(Rank AS int) AS V FROM this WHERE Rank = 5", "5/System.Int32")]
+        [DataRow("SELECT CAST(Age AS SmallInt) AS V FROM this WHERE Rank = 5", "41/System.Int16")]
+        [DataRow("SELECT CAST(Pay AS REAL) AS V FROM this WHERE Rank = 5", "5.5/System.Single")]
+        [DataRow("SELECT CAST(Pay AS FLOAT) AS V FROM this WHERE Rank = 5", "5.5/System.Double")]
+        [DataRow("SELECT CAST(Rank AS double) AS V FROM this WHERE Rank = 5", "5/System.Double")]
+        [DataRow("SELECT CAST(Rank AS DECIMAL) AS V FROM this WHERE Rank = 5", "5/System.Decimal")]
+        [DataRow("SELECT CAST(Pay AS VARCHAR) AS V FROM this WHERE Rank = 5", "5.5/System.String")]
+        [DataRow("SELECT CAST('12' AS INT) AS V FROM this WHERE Rank = 5", "12/System.Int32")]
+        [DataRow("SELECT CAST(' 12' AS INT) AS V FROM this WHERE Rank = 5", "12/System.Int32")]
+        [DataRow("SELECT CAST('012' AS SMALLINT) AS V FROM this WHERE Rank = 5", "12/System.Int16")]
+        [DataRow("SELECT CAST(Pay AS INT) AS V FROM this WHERE Rank = 5", "5/System.Int32")]
+        [DataRow("SELECT CAST(-Pay AS BIGINT) AS V FROM this WHERE Rank = 5", "-5/System.Int64")]
+        [DataRow("SELECT CAST(Pay * 1.0 AS INT) AS V FROM this WHERE Rank = 5", "5/System.Int32")]
+        [DataRow("SELECT CAST(-Pay * 1.0 AS SMALLINT) AS V FROM this WHERE Rank = 5", "-5/System.Int16")]
+        [DataRow("SELECT CAST(Pay * 0.1 AS REAL) AS V FROM this WHERE Rank = 5", "0.55/System.Single")]
+        [DataRow("SELECT CAST(Pay * 0.1 AS DECIMAL) AS V FROM this WHERE Rank = 5", "0.55/System.Decimal")]
+        [DataRow("SELECT CAST(ShipId AS BIGINT) AS V FROM this WHERE Age = 200", "/")]
+        [DataRow("SELECT CAST(NULL AS VARCHAR) AS V FROM this WHERE Rank = 5", "/")]
+        [DataRow("SELECT abs(CAST(Rank AS BIGINT) - 10) AS V FROM this WHERE Rank = 5", "5/System.Int64")]
+        [DataRow("SELECT SUM(CAST(Rank AS BIGINT)) AS V FROM this", "19/System.Int64")]
+        [DataRow("SELECT CAST(SUM(Rank) AS VARCHAR) AS V FROM this", "19/System.String")]
+        public void CastConvertsToTheNamedTypeOnEveryRowShape(string sql, string expected)
+        {
+            // Act
+            var typed = Orville.Crew().Query<CrewMember, IDictionary<string, object>>(sql).Single()["V"];
+            var dictionary = Orville.CrewDictionaries().Query<IDictionary<string, object>, IDictionary<string, object>>(sql).Single()["V"];
+            var expando = Orville.CrewExpandos().Query<dynamic, IDictionary<string, object>>(sql).Single()["V"];
+
+            // Assert
+            Assert.AreEqual(expected, System.Convert.ToString(typed, CultureInfo.InvariantCulture) + "/" + typed?.GetType());
+            Assert.AreEqual(expected, System.Convert.ToString(dictionary, CultureInfo.InvariantCulture) + "/" + dictionary?.GetType());
+            Assert.AreEqual(expected, System.Convert.ToString(expando, CultureInfo.InvariantCulture) + "/" + expando?.GetType());
+        }
+
+        [TestMethod]
+        [DataRow("SELECT CAST(Age * 1000 AS SMALLINT) AS V FROM this WHERE Rank = 5", typeof(System.OverflowException))]
+        [DataRow("SELECT CAST(-Pay * 1E10 AS INT) AS V FROM this WHERE Rank = 5", typeof(System.OverflowException))]
+        [DataRow("SELECT CAST('99999' AS SMALLINT) AS V FROM this WHERE Rank = 5", typeof(System.OverflowException))]
+        [DataRow("SELECT CAST('2.5' AS INT) AS V FROM this WHERE Rank = 5", typeof(System.FormatException))]
+        [DataRow("SELECT CAST(Name AS INT) AS V FROM this WHERE Rank = 5", typeof(System.FormatException))]
+        public void CastErrorsCausedByTheValuePassThroughOnEveryRowShape(string sql, System.Type expected)
+        {
+            // Act
+            var typed = Assert.Throws<System.Exception>(() => Orville.Crew().Query<CrewMember, IDictionary<string, object>>(sql).ToList());
+            var dictionary = Assert.Throws<System.Exception>(() => Orville.CrewDictionaries().Query<IDictionary<string, object>, IDictionary<string, object>>(sql).ToList());
+            var expando = Assert.Throws<System.Exception>(() => Orville.CrewExpandos().Query<dynamic, IDictionary<string, object>>(sql).ToList());
+
+            // Assert
+            Assert.AreEqual(expected, typed.GetType());
+            Assert.AreEqual(expected, dictionary.GetType());
+            Assert.AreEqual(expected, expando.GetType());
+        }
+
+        [TestMethod]
+        [DataRow("SELECT Name FROM this WHERE CAST(Rank AS VARCHAR) = '3'", "Bortus, Talla Keyali")]
+        [DataRow("SELECT Name FROM this WHERE CAST(Pay AS VARCHAR) LIKE '%.5' AND CAST(Age AS SMALLINT) < 41", "Kelly Grayson, Gordon Malloy, Talla Keyali")]
+        [DataRow("SELECT Name FROM this WHERE CAST(ShipId AS BIGINT) <> 1", "Talla Keyali")]
+        [DataRow("SELECT Name FROM this WHERE CAST(ShipId AS BIGINT) IS NULL", "Isaac")]
+        public void CastFiltersRowsOnEveryRowShape(string sql, string expected)
+        {
+            // Act
+            var typed = Orville.Crew().Query<CrewMember, string>(sql);
+            var dictionaries = Orville.CrewDictionaries().Query<IDictionary<string, object>, string>(sql);
+            var expandos = Orville.CrewExpandos().Query<dynamic, string>(sql);
+
+            // Assert
+            Assert.AreEqual(expected, string.Join(", ", typed));
+            Assert.AreEqual(expected, string.Join(", ", dictionaries));
+            Assert.AreEqual(expected, string.Join(", ", expandos));
+        }
+
+        [TestMethod]
+        public void CastConvertsTextInTheInvariantCulture()
+        {
+            // Arrange
+            const string Sql = "SELECT CAST(Pay AS VARCHAR) AS P, CAST('2.5' AS DOUBLE) AS D FROM this WHERE Rank = 5";
+            var culture = CultureInfo.CurrentCulture;
+            CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("de-DE");
+            try
+            {
+                // Act
+                var typed = Orville.Crew().Query<CrewMember, IDictionary<string, object>>(Sql).Single();
+                var dictionary = Orville.CrewDictionaries().Query<IDictionary<string, object>, IDictionary<string, object>>(Sql).Single();
+
+                // Assert
+                Assert.AreEqual("5.5", typed["P"]);
+                Assert.AreEqual(2.5, typed["D"]);
+                Assert.AreEqual("5.5", dictionary["P"]);
+                Assert.AreEqual(2.5, dictionary["D"]);
+            }
+            finally
+            {
+                CultureInfo.CurrentCulture = culture;
+            }
+        }
+
+        [TestMethod]
+        [DataRow("SELECT CAST(Rank AS TEXT) AS V FROM this", "TEXT")]
+        [DataRow("SELECT Name FROM this WHERE CAST(Rank AS [INT]) > 2", "[INT]")]
+        [DataRow("SELECT Name FROM this WHERE abs(CAST(Rank AS NUMBER)) > 2", "NUMBER")]
+        public void CastToAnUnknownTypeIsAnUnknownNameWhenCompiled(string sql, string type)
+        {
+            // Act
+            var parsed = SqlSyntaxTree.Parse(sql);
+            var e = Assert.ThrowsExactly<SqlException>(() => Orville.Crew().Query<CrewMember, IDictionary<string, object>>(sql).ToList());
+
+            // Assert
+            Assert.IsNull(parsed.Error);
+            Assert.AreEqual("CAST can't convert to " + type + " because it isn't one of the types: BIGINT, INTEGER, INT, SMALLINT, REAL, FLOAT, DOUBLE, DECIMAL, VARCHAR.", e.Message);
+            Assert.AreEqual(SqlErrorKind.UnknownName, e.Kind);
+            Assert.AreEqual(type, sql.Substring(e.Start, e.Length));
+        }
+
+        [TestMethod]
+        public void CastToBigintSumsPastTheRangeOfInt()
+        {
+            // Arrange
+            var typed = new Dictionary<string, IEnumerable> { ["this"] = new[] { new { I = int.MaxValue }, new { I = int.MaxValue } } };
+            var dictionaries = new Dictionary<string, IEnumerable> { ["this"] = new[] { new Dictionary<string, object> { ["I"] = int.MaxValue }, new Dictionary<string, object> { ["I"] = int.MaxValue } } };
+
+            // Act
+            var total = typed.Query<long>("SELECT SUM(CAST(I AS BIGINT)) FROM this").Single();
+            var boxed = dictionaries.Query<long>("SELECT SUM(CAST(I AS BIGINT)) FROM this").Single();
+
+            // Assert
+            Assert.AreEqual(new[] { int.MaxValue, int.MaxValue }.Sum(i => (long)i), total);
+            Assert.AreEqual(new[] { int.MaxValue, int.MaxValue }.Sum(i => (long)i), boxed);
+        }
+
+        [TestMethod]
+        [DataRow("SELECT SUM(I) FROM this")]
+        [DataRow("SELECT SUM(CAST(I AS INT)) FROM this")]
+        public void SumPastTheRangeOfIntThrowsAsLinqSumDoes(string sql)
+        {
+            // Arrange
+            var typed = new Dictionary<string, IEnumerable> { ["this"] = new[] { new { I = int.MaxValue }, new { I = int.MaxValue } } };
+            var dictionaries = new Dictionary<string, IEnumerable> { ["this"] = new[] { new Dictionary<string, object> { ["I"] = int.MaxValue }, new Dictionary<string, object> { ["I"] = int.MaxValue } } };
+
+            // Act & Assert
+            Assert.ThrowsExactly<System.OverflowException>(() => new[] { int.MaxValue, int.MaxValue }.Sum());
+            Assert.ThrowsExactly<System.OverflowException>(() => typed.Query<int>(sql).ToList());
+            Assert.ThrowsExactly<System.OverflowException>(() => dictionaries.Query<int>(sql).ToList());
+        }
+
+        [TestMethod]
+        public void AColumnNamedCastIsReadInBrackets()
+        {
+            // Arrange
+            var tables = new Dictionary<string, IEnumerable> { ["this"] = new[] { new Dictionary<string, object> { ["Cast"] = "Ed Mercer" } } };
+
+            // Act
+            var bracketed = tables.Query<string>("SELECT [Cast] FROM this WHERE CAST([Cast] AS VARCHAR) = 'Ed Mercer'");
+            var bare = SqlSyntaxTree.Parse("SELECT Cast FROM this").Error;
+
+            // Assert
+            Assert.AreEqual("Ed Mercer", string.Join(", ", bracketed));
+            Assert.IsNotNull(bare);
+        }
     }
 }

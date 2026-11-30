@@ -91,6 +91,7 @@ namespace SqlLinq.UnitTests
         [DataRow("SELECT Name FROM this ORDER BY twice(Rank)", "Name@7")]
         [DataRow("SELECT Name FROM this WHERE twice(Rank) >", "Name@7")]
         [DataRow("SELECT c.Name FROM crew c JOIN ships s ON c.ShipId = twice(s.Id)", "c.Name@7, c.ShipId@42")]
+        [DataRow("SELECT CAST(Rank AS BIGINT) AS R FROM this WHERE CAST(Age AS INT) > 1", "Rank@12, Age@54")]
         public void NamesAreTheMembersTheTextReads(string sql, string expected)
         {
             // Act
@@ -105,6 +106,7 @@ namespace SqlLinq.UnitTests
         [DataRow("select  Name,Rank*2 as R from this where abs(Rank)>1", "select Name, Rank * 2 as R from this where abs(Rank) > 1")]
         [DataRow("SELECT Name -- the name\nFROM this /* all */ WHERE NOT (Rank IN (1, 2))", "SELECT Name FROM this WHERE NOT (Rank IN (1, 2))")]
         [DataRow("SELECT twice( Rank ) FROM this", "SELECT twice(Rank) FROM this")]
+        [DataRow("SELECT SUM(CAST( Rank  AS bigint )) AS S FROM this WHERE cast(Age AS VARCHAR)='40'", "SELECT SUM(CAST(Rank AS bigint)) AS S FROM this WHERE cast(Age AS VARCHAR) = '40'")]
         public void ToSqlWritesTheTreeBack(string sql, string expected)
         {
             // Act

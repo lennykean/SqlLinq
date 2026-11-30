@@ -219,6 +219,9 @@ Id             = ({Letter}{Id Ch Standard}* | '['{Id Ch Extended}+']')  ('.'({Le
                 | DateLiteral
                 | Function
                 | <Aggregate>
+                | <Cast>
+
+<Cast>        ::= CAST '(' <Expression> AS Id ')'
 
 <Tuple>       ::= '(' <Select Stm> ')'
                 | '(' <Expr List> ')'

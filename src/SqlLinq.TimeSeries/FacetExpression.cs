@@ -17,7 +17,7 @@ namespace SqlLinq.TimeSeries
 
         public static string Name(string expression)
         {
-            var alias = Alias.Match(expression);
+            var alias = TimeSeriesSyntaxTree.Aliased(Alias, expression);
 
             return SqlSyntax.Unbracket(alias.Success ? alias.Groups[2].Value : expression);
         }
@@ -66,7 +66,7 @@ namespace SqlLinq.TimeSeries
 
         internal static TimeSeriesExpression Read(string text, int start, string facet, IEnumerable<ISqlFunction> functions)
         {
-            var alias = Alias.Match(facet);
+            var alias = TimeSeriesSyntaxTree.Aliased(Alias, facet);
             var expression = alias.Success ? alias.Groups[1].Value.TrimEnd() : facet;
             var syntax = SqlSyntaxTree.ParseExpression(text, start, expression.Length, TimeSeriesFunction.With(BucketNames, functions));
             var item = new TimeSeriesExpression(expression, alias.Success ? SqlSyntax.Unbracket(alias.Groups[2].Value) : null, Name(facet), start, syntax) { Facet = true, Written = facet, Source = text };

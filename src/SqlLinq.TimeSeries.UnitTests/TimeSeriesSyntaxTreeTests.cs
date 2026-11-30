@@ -220,6 +220,7 @@ namespace SqlLinq.TimeSeries.UnitTests
         [DataRow("SELECT count(*) AS N, latest(Note) FROM shipslog SINCE 1 COMPARE WITH 1 second ago")]
         [DataRow("SELECT Id, DriveSpin * 2 AS Twice FROM shipslog WHERE Quantum LIMIT 2")]
         [DataRow("SELECT percentile(DriveSpin, 5, 95) AS P, uniqueCount(DriveStage) FROM shipslog -- all\nFACET cases(FuelMix < 13 AS 'rich', FuelMix >= 13 AS 'lean') AS Mix UNTIL 3")]
+        [DataRow("SELECT sum(CAST(DriveStage AS BIGINT)) AS S, max(CAST(DriveSpin AS VARCHAR)) FROM shipslog WHERE CAST(DriveSpin AS FLOAT) > 1000 FACET CAST(DriveSpin / 3000.0 AS INT) AS Q")]
         public void ToSqlParsesToTheSameQuery(string nrql)
         {
             // Arrange
@@ -610,6 +611,8 @@ namespace SqlLinq.TimeSeries.UnitTests
         [TestMethod]
         [DataRow("SELECT max(DriveSpin) + (pi() FROM shipslog", "(pi()")]
         [DataRow("SELECT count(*) FROM shipslog WHERE (round(DriveSpin, 1) > 1 FACET Quantum", "(round(DriveSpin, 1) > 1")]
+        [DataRow("SELECT CAST(DriveSpin AS INT FROM shipslog", "(DriveSpin AS INT")]
+        [DataRow("SELECT count(*) FROM shipslog FACET CAST(DriveStage AS INT", "(DriveStage AS INT")]
         public void UnbalancedParenthesesAroundCallsAreErrorsAtTheirText(string nrql, string text)
         {
             // Act

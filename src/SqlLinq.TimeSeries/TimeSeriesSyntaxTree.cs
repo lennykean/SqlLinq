@@ -256,6 +256,14 @@ namespace SqlLinq.TimeSeries
             return error?.Kind == SqlErrorKind.UnbalancedParentheses ? new SqlException(text + " can't be read because its parentheses aren't balanced.", error.Kind, error.Start, error.Length) : error;
         }
 
+        internal static Match Aliased(Regex alias, string item)
+        {
+            var match = alias.Match(item);
+            var tokens = SqlSyntax.Tokenize(match.Groups[1].Value);
+
+            return tokens.Count(t => t.Text == "(") == tokens.Count(t => t.Text == ")") ? match : Match.Empty;
+        }
+
         internal static SqlException Value(string text, ArgumentNode argument, IEnumerable<ISqlFunction> functions)
         {
             if (argument != null && argument.Expression != null && argument.Error == null && !TimeSeriesFunction.Within(argument.Expression))
@@ -502,7 +510,7 @@ namespace SqlLinq.TimeSeries
 
         private TimeSeriesExpression Item(string source, string item, int start)
         {
-            var alias = Alias.Match(item);
+            var alias = Aliased(Alias, item);
             var text = alias.Success ? alias.Groups[1].Value.Trim() : item;
             var name = alias.Success ? SqlSyntax.Unbracket(alias.Groups[2].Value) : item;
             var syntax = SqlSyntaxTree.ParseExpression(source, start, text.Length, TimeSeriesFunction.With(AggregateFactory<object>.Names, _functions));

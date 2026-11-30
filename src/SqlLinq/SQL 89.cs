@@ -31,76 +31,78 @@ enum SymbolConstants : int
     SYMBOL_BETWEEN = 28, // BETWEEN
     SYMBOL_BOOLEANLITERAL = 29, // BooleanLiteral
     SYMBOL_BY = 30, // BY
-    SYMBOL_COUNT = 31, // Count
-    SYMBOL_DATELITERAL = 32, // DateLiteral
-    SYMBOL_DESC = 33, // DESC
-    SYMBOL_DISTINCT = 34, // DISTINCT
-    SYMBOL_ESCAPE = 35, // ESCAPE
-    SYMBOL_EXISTS = 36, // EXISTS
-    SYMBOL_FROM = 37, // FROM
-    SYMBOL_FUNCTION = 38, // Function
-    SYMBOL_GROUP = 39, // GROUP
-    SYMBOL_HAVING = 40, // HAVING
-    SYMBOL_ID = 41, // Id
-    SYMBOL_IN = 42, // IN
-    SYMBOL_INNER = 43, // INNER
-    SYMBOL_INTEGERLITERAL = 44, // IntegerLiteral
-    SYMBOL_IS = 45, // IS
-    SYMBOL_JOIN = 46, // JOIN
-    SYMBOL_LEFT = 47, // LEFT
-    SYMBOL_LIKE = 48, // LIKE
-    SYMBOL_MAX = 49, // Max
-    SYMBOL_MIN = 50, // Min
-    SYMBOL_NOT = 51, // NOT
-    SYMBOL_NULL = 52, // NULL
-    SYMBOL_ON = 53, // ON
-    SYMBOL_OR = 54, // OR
-    SYMBOL_ORDER = 55, // ORDER
-    SYMBOL_REALLITERAL = 56, // RealLiteral
-    SYMBOL_RIGHT = 57, // RIGHT
-    SYMBOL_SELECT = 58, // SELECT
-    SYMBOL_SOME = 59, // SOME
-    SYMBOL_STDEV = 60, // StDev
-    SYMBOL_STDEVP = 61, // StDevP
-    SYMBOL_STRINGLITERAL = 62, // StringLiteral
-    SYMBOL_SUM = 63, // Sum
-    SYMBOL_UNION = 64, // UNION
-    SYMBOL_VAR = 65, // Var
-    SYMBOL_VARP = 66, // VarP
-    SYMBOL_WHERE = 67, // WHERE
-    SYMBOL_ADDEXP = 68, // <Add Exp>
-    SYMBOL_AGGREGATE = 69, // <Aggregate>
-    SYMBOL_ANDEXP = 70, // <And Exp>
-    SYMBOL_COLUMNALIAS = 71, // <Column Alias>
-    SYMBOL_COLUMNITEM = 72, // <Column Item>
-    SYMBOL_COLUMNLIST = 73, // <Column List>
-    SYMBOL_COLUMNSOURCE = 74, // <Column Source>
-    SYMBOL_COLUMNS = 75, // <Columns>
-    SYMBOL_EXPRLIST = 76, // <Expr List>
-    SYMBOL_EXPRESSION = 77, // <Expression>
-    SYMBOL_FROMCLAUSE = 78, // <From Clause>
-    SYMBOL_GROUPCLAUSE = 79, // <Group Clause>
-    SYMBOL_HAVINGCLAUSE = 80, // <Having Clause>
-    SYMBOL_IDLIST = 81, // <Id List>
-    SYMBOL_IDMEMBER = 82, // <Id Member>
-    SYMBOL_INLIST = 83, // <In List>
-    SYMBOL_JOIN2 = 84, // <Join>
-    SYMBOL_JOINCHAIN = 85, // <Join Chain>
-    SYMBOL_MULTEXP = 86, // <Mult Exp>
-    SYMBOL_NEGATEEXP = 87, // <Negate Exp>
-    SYMBOL_NOTEXP = 88, // <Not Exp>
-    SYMBOL_ORDERCLAUSE = 89, // <Order Clause>
-    SYMBOL_ORDERLIST = 90, // <Order List>
-    SYMBOL_ORDERTYPE = 91, // <Order Type>
-    SYMBOL_PREDEXP = 92, // <Pred Exp>
-    SYMBOL_QUANTIFIER = 93, // <Quantifier>
-    SYMBOL_QUERY = 94, // <Query>
-    SYMBOL_RESTRICTION = 95, // <Restriction>
-    SYMBOL_SELECTSTM = 96, // <Select Stm>
-    SYMBOL_TUPLE = 97, // <Tuple>
-    SYMBOL_VALUE = 98, // <Value>
-    SYMBOL_VALUELIST = 99, // <Value List>
-    SYMBOL_WHERECLAUSE = 100  // <Where Clause>
+    SYMBOL_CAST = 31, // CAST
+    SYMBOL_COUNT = 32, // Count
+    SYMBOL_DATELITERAL = 33, // DateLiteral
+    SYMBOL_DESC = 34, // DESC
+    SYMBOL_DISTINCT = 35, // DISTINCT
+    SYMBOL_ESCAPE = 36, // ESCAPE
+    SYMBOL_EXISTS = 37, // EXISTS
+    SYMBOL_FROM = 38, // FROM
+    SYMBOL_FUNCTION = 39, // Function
+    SYMBOL_GROUP = 40, // GROUP
+    SYMBOL_HAVING = 41, // HAVING
+    SYMBOL_ID = 42, // Id
+    SYMBOL_IN = 43, // IN
+    SYMBOL_INNER = 44, // INNER
+    SYMBOL_INTEGERLITERAL = 45, // IntegerLiteral
+    SYMBOL_IS = 46, // IS
+    SYMBOL_JOIN = 47, // JOIN
+    SYMBOL_LEFT = 48, // LEFT
+    SYMBOL_LIKE = 49, // LIKE
+    SYMBOL_MAX = 50, // Max
+    SYMBOL_MIN = 51, // Min
+    SYMBOL_NOT = 52, // NOT
+    SYMBOL_NULL = 53, // NULL
+    SYMBOL_ON = 54, // ON
+    SYMBOL_OR = 55, // OR
+    SYMBOL_ORDER = 56, // ORDER
+    SYMBOL_REALLITERAL = 57, // RealLiteral
+    SYMBOL_RIGHT = 58, // RIGHT
+    SYMBOL_SELECT = 59, // SELECT
+    SYMBOL_SOME = 60, // SOME
+    SYMBOL_STDEV = 61, // StDev
+    SYMBOL_STDEVP = 62, // StDevP
+    SYMBOL_STRINGLITERAL = 63, // StringLiteral
+    SYMBOL_SUM = 64, // Sum
+    SYMBOL_UNION = 65, // UNION
+    SYMBOL_VAR = 66, // Var
+    SYMBOL_VARP = 67, // VarP
+    SYMBOL_WHERE = 68, // WHERE
+    SYMBOL_ADDEXP = 69, // <Add Exp>
+    SYMBOL_AGGREGATE = 70, // <Aggregate>
+    SYMBOL_ANDEXP = 71, // <And Exp>
+    SYMBOL_CAST2 = 72, // <Cast>
+    SYMBOL_COLUMNALIAS = 73, // <Column Alias>
+    SYMBOL_COLUMNITEM = 74, // <Column Item>
+    SYMBOL_COLUMNLIST = 75, // <Column List>
+    SYMBOL_COLUMNSOURCE = 76, // <Column Source>
+    SYMBOL_COLUMNS = 77, // <Columns>
+    SYMBOL_EXPRLIST = 78, // <Expr List>
+    SYMBOL_EXPRESSION = 79, // <Expression>
+    SYMBOL_FROMCLAUSE = 80, // <From Clause>
+    SYMBOL_GROUPCLAUSE = 81, // <Group Clause>
+    SYMBOL_HAVINGCLAUSE = 82, // <Having Clause>
+    SYMBOL_IDLIST = 83, // <Id List>
+    SYMBOL_IDMEMBER = 84, // <Id Member>
+    SYMBOL_INLIST = 85, // <In List>
+    SYMBOL_JOIN2 = 86, // <Join>
+    SYMBOL_JOINCHAIN = 87, // <Join Chain>
+    SYMBOL_MULTEXP = 88, // <Mult Exp>
+    SYMBOL_NEGATEEXP = 89, // <Negate Exp>
+    SYMBOL_NOTEXP = 90, // <Not Exp>
+    SYMBOL_ORDERCLAUSE = 91, // <Order Clause>
+    SYMBOL_ORDERLIST = 92, // <Order List>
+    SYMBOL_ORDERTYPE = 93, // <Order Type>
+    SYMBOL_PREDEXP = 94, // <Pred Exp>
+    SYMBOL_QUANTIFIER = 95, // <Quantifier>
+    SYMBOL_QUERY = 96, // <Query>
+    SYMBOL_RESTRICTION = 97, // <Restriction>
+    SYMBOL_SELECTSTM = 98, // <Select Stm>
+    SYMBOL_TUPLE = 99, // <Tuple>
+    SYMBOL_VALUE = 100, // <Value>
+    SYMBOL_VALUELIST = 101, // <Value List>
+    SYMBOL_WHERECLAUSE = 102  // <Where Clause>
 };
 
 enum RuleConstants : int
@@ -217,16 +219,18 @@ enum RuleConstants : int
     RULE_VALUE_DATELITERAL = 109, // <Value> ::= DateLiteral
     RULE_VALUE_FUNCTION = 110, // <Value> ::= Function
     RULE_VALUE2 = 111, // <Value> ::= <Aggregate>
-    RULE_TUPLE_LPAREN_RPAREN = 112, // <Tuple> ::= '(' <Select Stm> ')'
-    RULE_TUPLE_LPAREN_RPAREN2 = 113, // <Tuple> ::= '(' <Expr List> ')'
-    RULE_INLIST_LPAREN_RPAREN = 114, // <In List> ::= '(' <Value List> ')'
-    RULE_VALUELIST_COMMA = 115, // <Value List> ::= <Value> ',' <Value List>
-    RULE_VALUELIST = 116, // <Value List> ::= <Value>
-    RULE_EXPRLIST_COMMA = 117, // <Expr List> ::= <Expression> ',' <Expr List>
-    RULE_EXPRLIST = 118, // <Expr List> ::= <Expression>
-    RULE_IDLIST_COMMA = 119, // <Id List> ::= <Id Member> ',' <Id List>
-    RULE_IDLIST = 120, // <Id List> ::= <Id Member>
-    RULE_IDMEMBER_ID = 121, // <Id Member> ::= Id
-    RULE_IDMEMBER_ID_ID = 122, // <Id Member> ::= Id Id
-    RULE_IDMEMBER_ID_AS_ID = 123  // <Id Member> ::= Id AS Id
+    RULE_VALUE3 = 112, // <Value> ::= <Cast>
+    RULE_CAST_CAST_LPAREN_AS_ID_RPAREN = 113, // <Cast> ::= CAST '(' <Expression> AS Id ')'
+    RULE_TUPLE_LPAREN_RPAREN = 114, // <Tuple> ::= '(' <Select Stm> ')'
+    RULE_TUPLE_LPAREN_RPAREN2 = 115, // <Tuple> ::= '(' <Expr List> ')'
+    RULE_INLIST_LPAREN_RPAREN = 116, // <In List> ::= '(' <Value List> ')'
+    RULE_VALUELIST_COMMA = 117, // <Value List> ::= <Value> ',' <Value List>
+    RULE_VALUELIST = 118, // <Value List> ::= <Value>
+    RULE_EXPRLIST_COMMA = 119, // <Expr List> ::= <Expression> ',' <Expr List>
+    RULE_EXPRLIST = 120, // <Expr List> ::= <Expression>
+    RULE_IDLIST_COMMA = 121, // <Id List> ::= <Id Member> ',' <Id List>
+    RULE_IDLIST = 122, // <Id List> ::= <Id Member>
+    RULE_IDMEMBER_ID = 123, // <Id Member> ::= Id
+    RULE_IDMEMBER_ID_ID = 124, // <Id Member> ::= Id Id
+    RULE_IDMEMBER_ID_AS_ID = 125  // <Id Member> ::= Id AS Id
 };

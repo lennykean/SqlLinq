@@ -1310,6 +1310,25 @@ namespace SqlLinq.TimeSeries.UnitTests
         }
 
         [TestMethod]
+        public void CastWorksInAggregatesWhereAndFacet()
+        {
+            // Arrange
+            const string Nrql = "SELECT sum(CAST(DriveStage AS BIGINT)) AS S, max(CAST(DriveSpin AS VARCHAR)) FROM shipslog WHERE CAST(DriveSpin AS FLOAT) > 1000 FACET CAST(DriveSpin / 3000.0 AS INT) AS Q";
+
+            // Act
+            var rows = Run(Nrql);
+            var rewritten = TimeSeriesSyntaxTree.Parse(Nrql).Rewrite();
+
+            // Assert
+            CollectionAssert.AreEqual(new object[] { 9.0, 5.0, 1.0 }, Column(rows, "S"));
+            CollectionAssert.AreEqual(new object[] { "5600", "7900", "2500" }, Column(rows, "max(CAST(DriveSpin AS VARCHAR))"));
+            CollectionAssert.AreEqual(new object[] { 1, 2, 0 }, Column(rows, "Q"));
+            Assert.AreEqual("sum(CAST(DriveStage AS BIGINT))", rewritten.Select[0].Aggregates.Single().ToSql());
+            Assert.AreEqual("CAST(DriveSpin AS FLOAT) > 1000", rewritten.Where.ToSql());
+            Assert.AreEqual("CAST(DriveSpin / 3000.0 AS INT)", rewritten.Facets[0].Expression.ToSql());
+        }
+
+        [TestMethod]
         public void AggregateArithmeticUsesOnlyPairedSamples()
         {
             // Arrange
